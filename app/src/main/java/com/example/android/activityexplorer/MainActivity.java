@@ -19,7 +19,6 @@ import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -38,7 +37,6 @@ public class MainActivity extends AppCompatActivity implements
         AdapterView.OnItemClickListener, AdapterView.OnItemLongClickListener {
 
     private final Adapter adapter = new Adapter();
-    private static final int REQUEST_WRITE_STORAGE = 365;
     private final File report_file = new File(Environment.getExternalStoragePublicDirectory
             (Environment.DIRECTORY_DOWNLOADS), "activity_report.txt");
     private final File useful_file = new File(Environment.getExternalStoragePublicDirectory
@@ -62,7 +60,7 @@ public class MainActivity extends AppCompatActivity implements
                     }
                 }
             } catch (PackageManager.NameNotFoundException | NullPointerException e) {
-                e.printStackTrace();
+                Log.e("APPINFO", e.toString());
             }
         }
         return result;
@@ -187,17 +185,7 @@ public class MainActivity extends AppCompatActivity implements
             alBuilder.setCancelable(false);
             alBuilder.show();
         }
-        boolean hasPermission = (ContextCompat.checkSelfPermission(getBaseContext(),
-                Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED);
-        if (!hasPermission) {
-            ActivityCompat.requestPermissions(this,
-                    new String[]{Manifest.permission.READ_EXTERNAL_STORAGE,
-                            Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                    },
-                    REQUEST_WRITE_STORAGE);
-        } else {
-            this.populate();
-        }
+        this.populate();
     }
 
     @Override
